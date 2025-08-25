@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BauGB Bauleitplanung</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: #2c3e50;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .search-container {
+            padding: 20px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .search-box {
+            width: 100%;
+            padding: 12px;
+            font-size: 16px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            outline: none;
+        }
+
+        .search-box:focus {
+            border-color: #3498db;
+        }
+
+        .paragraph-list {
+            max-height: 70vh;
+            overflow-y: auto;
+        }
+
+        .paragraph {
+            border-bottom: 1px solid #eee;
+            padding: 15px 20px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .paragraph:hover {
+            background: #f8f9fa;
+        }
+
+        .paragraph-number {
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+
+        .paragraph-title {
+            font-weight: 600;
+            color: #34495e;
+            margin-bottom: 8px;
+        }
+
+        .paragraph-content {
+            display: none;
+            margin-top: 10px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-left: 4px solid #3498db;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .paragraph.expanded .paragraph-content {
+            display: block;
+        }
+
+        .no-results {
+            padding: 40px;
+            text-align: center;
+            color: #7f8c8d;
+            display: none;
+        }
+
+        .version-info {
+            padding: 10px 20px;
+            background: #ecf0f1;
+            color: #7f8c8d;
+            font-size: 12px;
+            text-align: center;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 10px;
+            }
+            
+            .container {
+                border-radius: 0;
+            }
+            
+            .search-container {
+                padding: 15px;
+            }
+            
+            .paragraph {
+                padding: 12px 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>BauGB Bauleitplanung</h1>
+            <p>Wichtige Paragraphen immer griffbereit</p>
+        </div>
+
+        <div class="search-container">
+            <input type="text" class="search-box" placeholder="Paragraph-Nummer eingeben (z.B. §1, §2, 1, 2...)" id="searchInput">
+        </div>
+
+        <div class="paragraph-list" id="paragraphList">
+            <div class="paragraph" data-number="1">
+                <div class="paragraph-number">§ 1 BauGB</div>
+                <div class="paragraph-title">Aufgabe, Begriff und Grundsätze der Bauleitplanung</div>
+                <div class="paragraph-content">
+                    <p><strong>(1)</strong> Die Gemeinden haben Bauleitpläne aufzustellen, sobald und soweit es für die städtebauliche Entwicklung und Ordnung erforderlich ist. In den Bauleitplänen ist die beabsichtigte städtebauliche Entwicklung der Gemeinde darzustellen.</p>
+                    <p><strong>(2)</strong> Die Bauleitplanung soll eine nachhaltige städtebauliche Entwicklung, die die sozialen, wirtschaftlichen und umweltschützenden Anforderungen auch in Verantwortung gegenüber künftigen Generationen miteinander in Einklang bringt, und eine dem Wohl der Allgemeinheit dienende sozialgerechte Bodennutzung unter Berücksichtigung der Wohnbedürfnisse der Bevölkerung gewährleisten.</p>
+                </div>
+            </div>
+
+            <div class="paragraph" data-number="2">
+                <div class="paragraph-number">§ 2 BauGB</div>
+                <div class="paragraph-title">Aufgabe der Bauleitplanung; Beteiligung</div>
+                <div class="paragraph-content">
+                    <p><strong>(1)</strong> Die Bauleitpläne sollen die städtebauliche Entwicklung der Gemeinde ordnen. Sie sollen dazu beitragen, eine menschenwürdige Umwelt zu sichern, die natürlichen Lebensgrundlagen zu schützen und zu entwickeln sowie den Klimaschutz und die Klimaanpassung, insbesondere auch in der Stadtentwicklung, zu fördern.</p>
+                    <p><strong>(2)</strong> Bei der Aufstellung der Bauleitpläne sind die öffentlichen und privaten Belange gegeneinander und untereinander gerecht abzuwägen.</p>
+                </div>
+            </div>
+
+            <div class="paragraph" data-number="3">
+                <div class="paragraph-number">§ 3 BauGB</div>
+                <div class="paragraph-title">Beteiligung der Öffentlichkeit</div>
+                <div class="paragraph-content">
+                    <p><strong>(1)</strong> Die Öffentlichkeit ist möglichst frühzeitig über die allgemeinen Ziele und Zwecke der Planung, sich wesentlich unterscheidende Lösungen, die für die Neugestaltung oder Entwicklung eines Gebiets in Betracht kommen, und die voraussichtlichen Auswirkungen der Planung öffentlich zu unterrichten.</p>
+                    <p><strong>(2)</strong> Die Entwürfe der Bauleitpläne sind mit der Begründung für die Dauer eines Monats öffentlich auszulegen.</p>
+                </div>
+            </div>
+
+            <div class="paragraph" data-number="4">
+                <div class="paragraph-number">§ 4 BauGB</div>
+                <div class="paragraph-title">Beteiligung der Behörden und sonstigen Träger öffentlicher Belange</div>
+                <div class="paragraph-content">
+                    <p><strong>(1)</strong> Die Behörden und sonstigen Träger öffentlicher Belange, deren Aufgabenbereich durch die Planung berührt werden kann, sind von der Gemeinde möglichst frühzeitig über die allgemeinen Ziele und Zwecke der Planung zu unterrichten.</p>
+                    <p><strong>(2)</strong> Die Behörden und sonstigen Träger öffentlicher Belange sind aufzufordern, sich innerhalb einer angemessenen Frist zur Planung zu äußern.</p>
+                </div>
+            </div>
+
+            <div class="paragraph" data-number="5">
+                <div class="paragraph-number">§ 5 BauGB</div>
+                <div class="paragraph-title">Inhalt des Flächennutzungsplans</div>
+                <div class="paragraph-content">
+                    <p><strong>(1)</strong> Im Flächennutzungsplan ist für das ganze Gemeindegebiet die sich aus der beabsichtigten städtebaulichen Entwicklung ergebende Art der Bodennutzung nach den voraussehbaren Bedürfnissen der Gemeinde in den Grundzügen darzustellen.</p>
+                    <p><strong>(2)</strong> Im Flächennutzungsplan können insbesondere dargestellt werden: Bauflächen, öffentliche und private Grünflächen, Flächen für den Gemeinbedarf, Verkehrsflächen, Versorgungsanlagen, Gewässer, Flächen für die Landwirtschaft und Wald.</p>
+                </div>
+            </div>
+
+            <div class="paragraph" data-number="8">
+                <div class="paragraph-number">§ 8 BauGB</div>
+                <div class="paragraph-title">Zweck des Bebauungsplans</div>
+                <div class="paragraph-content">
+                    <p><strong>(1)</strong> Der Bebauungsplan enthält die rechtsverbindlichen Festsetzungen für die städtebauliche Ordnung. Er wird aus dem Flächennutzungsplan entwickelt.</p>
+                    <p><strong>(2)</strong> Im Bebauungsplan können aus städtebaulichen Gründen Flächen oder Maßnahmen zum Schutz, zur Pflege und zur Entwicklung von Boden, Natur und Landschaft festgesetzt werden.</p>
+                </div>
+            </div>
+
+            <div class="paragraph" data-number="9">
+                <div class="paragraph-number">§ 9 BauGB</div>
+                <div class="paragraph-title">Inhalt des Bebauungsplans</div>
+                <div class="paragraph-content">
+                    <p><strong>(1)</strong> Im Bebauungsplan können aus städtebaulichen Gründen festgesetzt werden:</p>
+                    <p>1. die Art und das Maß der baulichen Nutzung,</p>
+                    <p>2. die Bauweise, die überbaubaren und die nicht überbaubaren Grundstücksflächen sowie die Stellung der baulichen Anlagen,</p>
+                    <p>3. für den Gemeinbedarf sowie für Sport- und Spielanlagen dienende Gebäude und Einrichtungen sowie die Flächen für ihren Bedarf,</p>
+                    <p>4. die öffentlichen und privaten Verkehrsflächen und die Verkehrsflächen besonderer Zweckbestimmung...</p>
+                </div>
+            </div>
+
+            <div class="paragraph" data-number="30">
+                <div class="paragraph-number">§ 30 BauGB</div>
+                <div class="paragraph-title">Zulässigkeit von Vorhaben im Geltungsbereich eines Bebauungsplans</div>
+                <div class="paragraph-content">
+                    <p><strong>(1)</strong> Im Geltungsbereich eines Bebauungsplans, der allein oder gemeinsam mit sonstigen baurechtlichen Vorschriften mindestens Festsetzungen über die Art und das Maß der baulichen Nutzung, die überbaubaren Grundstücksflächen und die örtlichen Verkehrsflächen enthält, ist ein Vorhaben zulässig, wenn es diesen Festsetzungen nicht widerspricht und die Erschließung gesichert ist.</p>
+                </div>
+            </div>
+
+            <div class="paragraph" data-number="34">
+                <div class="paragraph-number">§ 34 BauGB</div>
+                <div class="paragraph-title">Zulässigkeit von Vorhaben innerhalb der im Zusammenhang bebauten Ortsteile</div>
+                <div class="paragraph-content">
+                    <p><strong>(1)</strong> Innerhalb der im Zusammenhang bebauten Ortsteile ist ein Vorhaben zulässig, wenn es sich nach Art und Maß der baulichen Nutzung, der Bauweise und der Grundstücksfläche, die überbaut werden soll, in die Eigenart der näheren Umgebung einfügt und die Erschließung gesichert ist.</p>
+                </div>
+            </div>
+
+            <div class="paragraph" data-number="35">
+                <div class="paragraph-number">§ 35 BauGB</div>
+                <div class="paragraph-title">Bauen im Außenbereich</div>
+                <div class="paragraph-content">
+                    <p><strong>(1)</strong> Im Außenbereich ist ein Vorhaben nur zulässig, wenn öffentliche Belange nicht entgegenstehen, die ausreichende Erschließung gesichert ist und wenn es</p>
+                    <p>1. einem land- oder forstwirtschaftlichen Betrieb dient und nur einen untergeordneten Teil der Betriebsfläche einnimmt,</p>
+                    <p>2. einem Betrieb der gartenbaulichen Erzeugung dient,</p>
+                    <p>3. der öffentlichen Versorgung mit Elektrizität, Gas, Telekommunikationsdienstleistungen, Wärme und Wasser...</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="no-results" id="noResults">
+            Keine Paragraphen gefunden. Versuchen Sie eine andere Nummer.
+        </div>
+
+        <div class="version-info">
+            BauGB - Stand der Daten: Wichtige Paragraphen für die Bauleitplanung | Offline verfügbar
+        </div>
+    </div>
+
+    <script>
+        const searchInput = document.getElementById('searchInput');
+        const paragraphList = document.getElementById('paragraphList');
+        const noResults = document.getElementById('noResults');
+        const paragraphs = document.querySelectorAll('.paragraph');
+
+        // Search functionality
+        searchInput.addEventListener('input', function() {
+            const searchTerm = this.value.toLowerCase().replace('§', '').trim();
+            let hasResults = false;
+
+            paragraphs.forEach(paragraph => {
+                const paragraphNumber = paragraph.getAttribute('data-number');
+                
+                if (searchTerm === '' || paragraphNumber.includes(searchTerm)) {
+                    paragraph.style.display = 'block';
+                    hasResults = true;
+                } else {
+                    paragraph.style.display = 'none';
+                    paragraph.classList.remove('expanded');
+                }
+            });
+
+            if (hasResults) {
+                paragraphList.style.display = 'block';
+                noResults.style.display = 'none';
+            } else {
+                paragraphList.style.display = 'none';
+                noResults.style.display = 'block';
+            }
+        });
+
+        // Toggle paragraph content
+        paragraphs.forEach(paragraph => {
+            paragraph.addEventListener('click', function() {
+                this.classList.toggle('expanded');
+            });
+        });
+
+        // PWA functionality
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('data:text/javascript;base64,' + btoa(`
+                const CACHE_NAME = 'baugb-app-v1';
+                const urlsToCache = ['/'];
+
+                self.addEventListener('install', event => {
+                    event.waitUntil(
+                        caches.open(CACHE_NAME)
+                            .then(cache => cache.addAll(urlsToCache))
+                    );
+                });
+
+                self.addEventListener('fetch', event => {
+                    event.respondWith(
+                        caches.match(event.request)
+                            .then(response => response || fetch(event.request))
+                    );
+                });
+            `));
+        }
+    </script>
+</body>
+</html>
